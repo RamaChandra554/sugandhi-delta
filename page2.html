@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products | Sughandi Herbals</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --brand-green-light: #d9f0d9;
+      --brand-green-dark: #2e7d32;
+      --brand-green-hover: #1b5e20;
+      --accent-orange: #f68619;
+      --text-dark: #1b1b1b;
+      --light-bg: #f8f9fa;
+    }
+
+    body {
+      background-color: var(--brand-green-light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background-color: var(--brand-green-dark);
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-custom .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .navbar-custom .nav-link {
+      color: #fff;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: 0.3s;
+      padding: 0.5rem 1rem !important;
+      border-radius: 4px;
+    }
+
+    .navbar-custom .nav-link:hover,
+    .navbar-custom .nav-link.active {
+      color: var(--accent-orange);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-custom .dropdown-menu {
+      background-color: var(--brand-green-dark);
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-custom .dropdown-item {
+      color: #fff;
+      padding: 0.7rem 1.5rem;
+    }
+
+    .navbar-custom .dropdown-item:hover {
+      background-color: var(--accent-orange);
+      color: #fff;
+    }
+
+    .navbar-toggler {
+      border: none;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    /* Logo Section */
+    .logo-section {
+      padding: 1.5rem 0;
+      border-bottom: 2px solid var(--brand-green-dark);
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--brand-green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      text-align: center;
+    }
+
+    .logo-section i {
+      color: var(--accent-orange);
+      font-size: 2.2rem;
+    }
+
+    /* Page Header */
+    .page-header {
+      background: #fff;
+      padding: 2rem;
+      margin: 2rem auto 1rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-header h1 {
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--brand-green-dark);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .page-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* Main Content Layout */
+    .main-content {
+      padding: 2rem 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .sidebar h3 {
+      font-weight: 700;
+      color: var(--brand-green-dark);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--accent-orange);
+      padding-bottom: 0.5rem;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2rem;
+    }
+
+    .sidebar-section h4 {
+      font-weight: 600;
+      color: var(--brand-green-dark);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .sidebar-section p {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 25px;
+      font-size: 0.9rem;
+    }
+
+    .search-box button {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      background: var(--brand-green-dark);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .welcome-section h2 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--brand-green-dark);
+      margin-bottom: 1rem;
+    }
+
+    .welcome-section p {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Expertise Section */
+    .expertise-section {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .expertise-section h2 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--brand-green-dark);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .expertise-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 1rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .expertise-item:hover {
+      border-color: var(--accent-orange);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .expertise-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--brand-green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      color: var(--brand-green-dark);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .expertise-content {
+      flex: 1;
+    }
+
+    .expertise-content h4 {
+      font-weight: 600;
+      color: var(--brand-green-dark);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .expertise-content p {
+      color: #666;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Additional Products Section */
+    .additional-products {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .additional-products h3 {
+      font-weight: 700;
+      color: var(--brand-green-dark);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--accent-orange);
+      padding-bottom: 0.5rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-item {
+      padding: 1.5rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .product-item:hover {
+      border-color: var(--accent-orange);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-item h4 {
+      font-weight: 600;
+      color: var(--brand-green-dark);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .product-item p {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--brand-green-dark);
+      color: #fff;
+      padding: 3rem 0 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer h5 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer ul li a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer ul li a:hover {
+      color: var(--accent-orange);
+      padding-left: 5px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: var(--accent-orange);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 991.98px) {
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .expertise-grid,
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .logo-section {
+        font-size: 1.7rem;
+      }
+
+      .navbar-custom .navbar-brand {
+        font-size: 1.5rem;
+      }
+
+      .page-header {
+        padding: 1.5rem;
+      }
+
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+
+      .welcome-section,
+      .expertise-section,
+      .additional-products {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .page-header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+
+   <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    .section-wrapper {
+      padding: 40px 20px;
+    }
+    .card {
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      background-color: #fff;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+    .card img {
+      border-radius: 8px 8px 0 0;
+      height: 180px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .card-body {
+      padding: 20px;
+    }
+    .card-title {
+      font-weight: 600;
+      color: #7b1113;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+    .search-box input {
+      border-radius: 50px;
+      border: 1px solid #ccc;
+      padding: 8px 14px;
+      width: 100%;
+    }
+    .search-box button {
+      border-radius: 50%;
+      background-color: #7b1113;
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      margin-left: 8px;
+    }
+    .about-text {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .accordion-button:not(.collapsed) {
+      color: #fff;
+      background-color: #7b1113;
+      box-shadow: none;
+    }
+    .accordion-button:focus {
+      box-shadow: none;
+      border-color: #7b1113;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand text-white" href="index.html">
+        <i class="fas fa-leaf me-2"></i>Sughandi
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon text-white">
+          <i class="fas fa-bars"></i>
+        </span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Company</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">About Us</a></li>
+              <li><a class="dropdown-item" href="#">Our Team</a></li>
+              <li><a class="dropdown-item" href="#">Careers</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Private Label</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Knowledge</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Logo Section -->
+  <div class="container">
+    <div class="logo-section">
+      <i class="fas fa-spa"></i>
+      <div>Sughandi Herbals</div>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="container">
+    <div class="page-header">
+      <h1>Our Products</h1>
+      <p>Discover our premium range of herbal and nutraceutical products</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="main-content">
+      <div class="row">
+        <!-- Left Sidebar -->
+        <div class="col-lg-4">
+          <div class="sidebar">
+            <h3>Product Categories</h3>
+
+            <div class="search-box">
+              <input type="text" placeholder="Enter a Keyword...">
+              <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="sidebar-section">
+              <h4>VIRTUAL PRODUCT REVIEW</h4>
+              <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                exceeds our client's high-quality standards. Quality control management procedures for supplements.</p>
+            </div>
+
+            <div class="sidebar-section">
+              <h4>STOCK PRODUCTS</h4>
+              <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                exceeds our client's high-quality standards. Quality control management procedures for supplements.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content -->
+        <div class="col-lg-8">
+          <!-- Welcome Section -->
+          <div class="welcome-section">
+            <h2>WELCOME TO SUGHANDI HERBALS - YOUR TRUSTED PARTNER IN HERBAL AND NUTRACEUTICAL MANUFACTURING</h2>
+            <p>At Sughandi Herbals, we take pride in being recognized as one of the premier herbal and nutraceutical
+              companies in India, specializing in private label solutions. Our commitment to excellence is evident in
+              our ability to address the unique challenges of herbal and nutraceutical product manufacturing setting us
+              apart as a trusted B2B partner.</p>
+          </div>
+
+          <!-- Expertise Section -->
+          <div class="expertise-section">
+            <h2>EXPERTISE THAT SETS US APART:</h2>
+            <div class="expertise-grid">
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-check"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Consistency and Standardization</h4>
+                  <p>Achieving consistency in herbal and nutraceutical formulations is a cornerstone of our expertise.
+                  </p>
+                </div>
+              </div>
+
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Shelf Life Assurance</h4>
+                  <p>We guarantee extended shelf life through advanced preservation techniques.</p>
+                </div>
+              </div>
+
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-leaf"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Sustainability in Every Step</h4>
+                  <p>Our processes prioritize environmental responsibility and sustainable sourcing.</p>
+                </div>
+              </div>
+
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Holistic Support Beyond</h4>
+                  <p>We provide comprehensive support throughout the product lifecycle.</p>
+                </div>
+              </div>
+
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-box"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Packaging Solutions</h4>
+                  <p>Innovative packaging that preserves product integrity and enhances shelf appeal.</p>
+                </div>
+              </div>
+
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Regulatory Compliance</h4>
+                  <p>Full compliance with national and international regulatory standards.</p>
+                </div>
+              </div>
+
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Proof of Claims</h4>
+                  <p>Scientific validation and documentation for all product claims.</p>
+                </div>
+              </div>
+
+              <div class="expertise-item">
+                <div class="expertise-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <div class="expertise-content">
+                  <h4>Driving Your Brand Success</h4>
+                  <p>Partnership approach focused on achieving your business objectives.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Products Section -->
+          <div class="additional-products">
+            <h3>Additional Product Categories</h3>
+            <div class="products-grid">
+              <div class="product-item">
+                <h4>ORAL SUPPLEMENTS</h4>
+                <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                  exceeds our client's high-quality standards. Quality control management procedures for supplements.
+                </p>
+              </div>
+
+              <div class="product-item">
+                <h4>COSMETIC PRODUCTS</h4>
+                <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                  exceeds our client's high-quality standards. Quality control management procedures for supplements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section-wrapper">
+    <div class="row g-4">
+      <!-- Left: Cards Section -->
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <img src="https://via.placeholder.com/400x250" alt="Virtual Product Review">
+              <div class="card-body">
+                <h5 class="card-title">VIRTUAL PRODUCT REVIEW</h5>
+                <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                  exceeds our client's high quality standards. Quality control management procedures for supplements.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100">
+              <img src="https://via.placeholder.com/400x250" alt="Stock Products">
+              <div class="card-body">
+                <h5 class="card-title">STOCK PRODUCTS</h5>
+                <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                  exceeds our client's high quality standards. Quality control management procedures for supplements.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100">
+              <img src="https://via.placeholder.com/400x250" alt="Oral Supplements">
+              <div class="card-body">
+                <h5 class="card-title">ORAL SUPPLEMENTS</h5>
+                <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                  exceeds our client's high quality standards. Quality control management procedures for supplements.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100">
+              <img src="https://via.placeholder.com/400x250" alt="Cosmetic Products">
+              <div class="card-body">
+                <h5 class="card-title">COSMETIC PRODUCTS</h5>
+                <p>Quality control management procedures for supplements confirm that a finished supplement meets or
+                  exceeds our client's high quality standards. Quality control management procedures for supplements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Search + About + Accordion -->
+      <div class="col-lg-4">
+        <!-- Search -->
+        <div class="search-box d-flex mb-3">
+          <input type="text" placeholder="Enter a Keyword...">
+          <button><i class="bi bi-search"></i></button>
+        </div>
+
+        <!-- About -->
+        <div class="about-text mb-4">
+          <h5>WELCOME TO DELTAS - YOUR TRUSTED PARTNER IN HERBAL AND NUTRACEUTICAL MANUFACTURING</h5>
+          <p>At Deltas, we take pride in being recognized as one of the leading herbal and nutraceutical companies in
+            India, specializing in private label solutions. Our commitment to excellence is evident as we address the
+            unique challenges of herbal and nutraceutical product manufacturing, setting us apart as a trusted B2B
+            partner.</p>
+        </div>
+
+        <!-- Accordion -->
+        <div class="accordion" id="expertiseAccordion">
+          <h6 class="mb-3 fw-bold text-uppercase">EXPERTISE THAT SETS US APART:</h6>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseOne">
+                Consistency and Standardization
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">
+                Achieving consistency in herbal and nutraceutical formulations is a cornerstone of our expertise.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                Shelf Life Assurance
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse show" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">
+                Achieving consistency in herbal and nutraceutical formulations is a cornerstone of our expertise.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                data-bs-target="#collapse3">Sustainability In Every Step</button></h2>
+            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">Commitment to environmentally responsible sourcing and production.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                data-bs-target="#collapse4">Holistic Support Beyond</button></h2>
+            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">We offer end-to-end support from formulation to marketing strategy.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                data-bs-target="#collapse5">Packaging Solutions</button></h2>
+            <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">Customized, safe, and attractive packaging tailored for your brand.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                data-bs-target="#collapse6">Regulatory Compliance</button></h2>
+            <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">Adhering to strict regulatory standards for herbal and nutraceutical products.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                data-bs-target="#collapse7">Proof of Claims</button></h2>
+            <div id="collapse7" class="accordion-collapse collapse" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">Scientific validation to ensure product credibility and performance.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                data-bs-target="#collapse8">Driving Your Brand Success</button></h2>
+            <div id="collapse8" class="accordion-collapse collapse" data-bs-parent="#expertiseAccordion">
+              <div class="accordion-body">Partnering with you for consistent growth and recognition in the industry.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5><i class="fas fa-leaf me-2"></i>Sughandi Herbals</h5>
+          <p>Your trusted partner in natural wellness solutions. We're committed to providing high-quality herbal
+            products that promote health and harmony.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./contactUs.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Our Products</h5>
+          <ul>
+            <li><a href="#">Herbal Hair Oil</a></li>
+            <li><a href="#">Herbal Fairness Cream</a></li>
+            <li><a href="#">Natural Protein Shampoo</a></li>
+            <li><a href="#">Skincare</a></li>
+            <li><a href="#">Natural Coconut Oil</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Contact Us</h5>
+          <ul>
+            <li><i class="fas fa-map-marker-alt me-2"></i> New Gajuwaka, Visakhapatnam - 530026, India</li>
+            <li><i class="fas fa-phone me-2"></i> +91 7799376100</li>
+            <li><i class="fas fa-envelope me-2"></i>sugandhiherbals@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2023 Sughandi Herbals. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</body>
+
+</html>

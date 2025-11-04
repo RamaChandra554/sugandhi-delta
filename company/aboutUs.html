@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Sugandhi Herbals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --brand-green-light: #d9f0d9;
+            --brand-green-dark: #2e7d32;
+            --brand-green-hover: #1b5e20;
+            --accent-orange: #f68619;
+            --text-dark: #1b1b1b;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: var(--brand-green-dark);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-custom .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .navbar-custom .nav-link {
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: 0.3s;
+            padding: 0.5rem 1rem !important;
+            border-radius: 4px;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--accent-orange);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .dropdown-menu {
+            background-color: var(--brand-green-dark);
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-custom .dropdown-item {
+            color: #fff;
+            padding: 0.7rem 1.5rem;
+        }
+
+        .navbar-custom .dropdown-item:hover {
+            background-color: var(--accent-orange);
+            color: #fff;
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Logo Section */
+        .logo-section {
+            padding: 1.5rem 0;
+            border-bottom: 2px solid var(--brand-green-dark);
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--brand-green-dark);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.7)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .welcome-section {
+            background-color: var(--light-bg);
+            padding: 40px 0;
+        }
+
+        .welcome-content {
+            margin: 0 auto;
+        }
+
+        .about-section {
+            padding: 40px 0;
+        }
+
+        .about-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--brand-green-dark);
+            margin-bottom: 20px;
+        }
+
+        .brand-green {
+            color: var(--brand-green-dark);
+        }
+
+        .brand-bg-light {
+            background-color: var(--brand-green-light);
+        }
+
+        .btn-brand {
+            background-color: var(--brand-green-dark);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-brand:hover {
+            background-color: var(--brand-green-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--brand-green-dark);
+        }
+
+        .team-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .team-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .team-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .team-name {
+            font-weight: 700;
+            color: var(--brand-green-dark);
+            margin-bottom: 5px;
+        }
+
+        .team-position {
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+
+
+        /* Footer */
+        .footer {
+            background: var(--brand-green-dark);
+            color: #fff;
+            padding: 2rem 0 1rem;
+        }
+
+        .footer h5 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer ul li a:hover {
+            color: var(--accent-orange);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+
+        .highlight-text {
+            color: var(--brand-green-dark);
+            font-weight: 600;
+        }
+
+        .ceo-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--brand-green-dark);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+
+            .welcome-section,
+            .about-section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-white" href="#">Sughandi</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="text-white">
+                    <i class="fas fa-bars"></i>
+                </span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Company</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item active" href="./aboutUs.html">About Us</a></li>
+                            <li><a class="dropdown-item" href="#">Our Team</a></li>
+                            <li><a class="dropdown-item" href="./R&D.html">R&D</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Private Label</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contactUs.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Logo Section -->
+    <div class="container">
+        <div class="logo-section">
+            <div>Sughandi Herbals</div>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">WELCOME TO SUGANDHI HERBALS</h1>
+            <p class="lead fs-3">DECODING THE NATURAL HEALING</p>
+        </div>
+    </section>
+
+    <!-- Welcome Message Section -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="welcome-content">
+                <h4 class="section-title">HELLO AND WELCOME TO SUGANDHI HERBALS!</h4>
+                <p class="fs-5 mb-1">
+                    Greetings! I genuinely appreciate you taking the time to explore our website. Whether this is your
+                    inaugural visit or you're an old companion, I trust you'll find our content both relevant and
+                    inspiring.
+                </p>
+                <p class="fs-5 mb-1">
+                    At the heart of <span class="highlight-text">Sugandhi Herbals</span>, we are deeply passionate about
+                    natural product development and the vast realm of herbal wellness. Through this platform, I aim to
+                    offer
+                    you a clear perspective on our services and to share the diligent strides we're making in our
+                    domain.
+                </p>
+                <p class="fs-5 mb-1">
+                    Dive in, explore our offerings, familiarise yourself with our recent projects, meet the dedicated
+                    folks
+                    behind Sugandhi Herbals, and should you have questions, our FAQ section is well-equipped to assist.
+                </p>
+                <p class="fs-5 mb-1">
+                    Building meaningful relationships is fundamental to us. If there's anything you'd like to discuss,
+                    seek
+                    clarity on, or just share, please don't hesitate to get in touch. My team and I prioritize ensuring
+                    that
+                    your experience with us is both informative and seamless.
+                </p>
+                <p class="fs-5 mb-1">
+                    Thank you for your interest and time. Stay in the loop for regular updates, and I personally look
+                    forward to fostering a fruitful association with you.
+                </p>
+                <div class="text-end mt-3">
+                    <p class="ceo-signature">With warm regards,</p>
+                    <p class="fw-bold">Founder & CEO</p>
+                    <p>Sugandhi Herbals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title text-center">A Few WORDS ABOUT US</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="about-card p-4 text-center h-100">
+                        <i class="bi bi-building card-icon"></i>
+                        <h4 class="brand-green mb-3">Our Foundation</h4>
+                        <p>
+                            Founded in 2009 and headquartered in Visakhapatnam with manufacturing facilities
+                            in Andhra Pradesh, <span class="highlight-text">Sugandhi Herbals</span> is a trusted
+                            name in natural wellness products.
+                        </p>
+                        <p>
+                            As a leading herbal products manufacturer, we specialize in crafting authentic Ayurvedic
+                            formulations, natural supplements, and personal care products that harness the power of
+                            nature.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="about-card p-4 text-center h-100">
+                        <i class="bi bi-award card-icon"></i>
+                        <h4 class="brand-green mb-3">Our Commitment</h4>
+                        <p>
+                            We are committed to providing 100% natural, safe, and effective herbal solutions
+                            that follow traditional Ayurvedic principles combined with modern quality standards.
+                        </p>
+                        <p>
+                            Our products are carefully formulated using time-tested herbs and natural ingredients,
+                            ensuring purity and potency in every formulation.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="about-card p-4 text-center h-100">
+                        <i class="bi bi-flower1 card-icon"></i>
+                        <h4 class="brand-green mb-3">Our Philosophy</h4>
+                        <p>
+                            At Sugandhi Herbals, we believe in the innate healing power of nature. Our mission
+                            is to make traditional herbal wisdom accessible to modern consumers.
+                        </p>
+                        <p>
+                            We carefully source our ingredients and follow sustainable practices to ensure that
+                            our products are not only good for you but also for the planet.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="about-card p-4 text-center h-100">
+                        <i class="bi bi-people card-icon"></i>
+                        <h4 class="brand-green mb-3">Our Community</h4>
+                        <p>
+                            Over the years, we've built a loyal community of customers who trust our products
+                            for their wellness needs. Their satisfaction is our greatest achievement.
+                        </p>
+                        <p>
+                            We continuously work to expand our reach while maintaining the quality and authenticity
+                            that have become synonymous with the Sugandhi Herbals name.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="products.html" class="btn btn-brand">Explore Our Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">LEADERSHIP TEAM</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Team Member" class="team-img">
+                        <div class="team-info">
+                            <h5 class="team-name">MR. RAJESH KUMAR</h5>
+                            <p class="team-position">Founder & Chairman</p>
+                            <p>With over 15 years of experience in herbal products, he leads our vision for natural
+                                wellness.</p>
+                            <a href="#" class="btn btn-outline-success btn-sm">READ MORE...</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1551836026-d5c88ac5d691?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Team Member" class="team-img">
+                        <div class="team-info">
+                            <h5 class="team-name">DR. PRIYA SHARMA</h5>
+                            <p class="team-position">Managing Director</p>
+                            <p>An Ayurvedic expert with a PhD in Herbal Sciences, she oversees product development and
+                                quality.</p>
+                            <a href="#" class="btn btn-outline-success btn-sm">READ MORE...</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Team Member" class="team-img">
+                        <div class="team-info">
+                            <h5 class="team-name">MR. ANIL VERMA</h5>
+                            <p class="team-position">Director of Operations</p>
+                            <p>He manages our manufacturing processes and ensures seamless operations across all
+                                facilities.</p>
+                            <a href="#" class="btn btn-outline-success btn-sm">READ MORE...</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+<!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5><i class="fas fa-leaf me-2"></i>Sughandi Herbals</h5>
+          <p>Your trusted partner in natural wellness solutions. We're committed to providing high-quality herbal
+            products that promote health and harmony.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./contactUs.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Our Products</h5>
+          <ul>
+            <li><a href="#">Herbal Hair Oil</a></li>
+            <li><a href="#">Herbal Fairness Cream</a></li>
+            <li><a href="#">Natural Protein Shampoo</a></li>
+            <li><a href="#">Skincare</a></li>
+            <li><a href="#">Natural Coconut Oil</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Contact Us</h5>
+          <ul>
+            <li><i class="fas fa-map-marker-alt me-2"></i> New Gajuwaka, Visakhapatnam - 530026, India</li>
+            <li><i class="fas fa-phone me-2"></i> +91 7799376100</li>
+            <li><i class="fas fa-envelope me-2"></i>sugandhiherbals@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2023 Sughandi Herbals. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

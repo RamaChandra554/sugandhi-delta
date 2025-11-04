@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sughandi Herbals | Natural Wellness Solutions</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --brand-green-light: #d9f0d9;
+      --brand-green-dark: #2e7d32;
+      --brand-green-hover: #1b5e20;
+      --accent-orange: #f68619;
+      --text-dark: #1b1b1b;
+      --light-bg: #f8f9fa;
+    }
+
+    body {
+      background-color: var(--brand-green-light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background-color: var(--brand-green-dark);
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-custom .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .navbar-custom .nav-link {
+      color: #fff;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: 0.3s;
+      padding: 0.5rem 1rem !important;
+      border-radius: 4px;
+    }
+
+    .navbar-custom .nav-link:hover,
+    .navbar-custom .nav-link.active {
+      color: var(--accent-orange);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-custom .dropdown-menu {
+      background-color: var(--brand-green-dark);
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-custom .dropdown-item {
+      color: #fff;
+      padding: 0.7rem 1.5rem;
+    }
+
+    .navbar-custom .dropdown-item:hover {
+      background-color: var(--accent-orange);
+      color: #fff;
+    }
+
+    .navbar-toggler {
+      border: none;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    /* Logo Section */
+    .logo-section {
+      padding: 1.5rem 0;
+      border-bottom: 2px solid var(--brand-green-dark);
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--brand-green-dark);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    /* Banner Section */
+    .banner-container {
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .banner-left {
+      height: 100%;
+      padding: 2rem;
+      border-radius: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .banner-left::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.9));
+      z-index: -1;
+      border-radius: 8px;
+    }
+
+    .banner-left h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      letter-spacing: .05em;
+      line-height: 1.2;
+      margin-bottom: .5rem;
+      text-transform: uppercase;
+      color: var(--brand-green-dark);
+    }
+
+    .banner-left h3 {
+      font-weight: 400;
+      font-size: 1.3rem;
+      letter-spacing: .07em;
+      font-family: 'Courier New', Courier, monospace;
+      margin-bottom: 1.7rem;
+      color: var(--text-dark);
+    }
+
+    .btn-learn-more {
+      background: var(--brand-green-dark);
+      color: #fff;
+      padding: .8rem 2rem;
+      font-weight: 600;
+      border-radius: 30px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      border: none;
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+    }
+
+    .btn-learn-more:hover {
+      background: var(--accent-orange);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(246, 134, 25, 0.4);
+    }
+
+    /* Video thumbnails */
+    .video-thumb {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .video-thumb:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .video-thumb img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .video-thumb:hover img {
+      transform: scale(1.05);
+    }
+
+    .video-play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: .3s;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .video-play-button:hover {
+      background: var(--accent-orange);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .video-play-button i {
+      color: var(--brand-green-dark);
+      font-size: 1.5rem;
+      margin-left: 3px;
+    }
+
+    .video-play-button:hover i {
+      color: #fff;
+    }
+
+    /* Why Choose Us */
+    .why-choose-section {
+      text-align: center;
+      padding: 2rem 0;
+      background: #fff;
+    }
+
+    .why-choose-section h2 {
+      font-weight: 700;
+      font-size: 2.4rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-green-dark);
+      margin-bottom: 1rem;
+    }
+
+    .underline-accent {
+      width: 80px;
+      height: 4px;
+      background: var(--accent-orange);
+      margin: 1rem auto 3rem;
+      border-radius: 2px;
+    }
+
+    .choose-item {
+      border: 2px solid var(--accent-orange);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: var(--brand-green-dark);
+      transition: .3s;
+      background: rgba(246, 134, 25, 0.1);
+    }
+
+    .choose-item:hover {
+      background: var(--accent-orange);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .choose-text {
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--brand-green-dark);
+      letter-spacing: .05em;
+    }
+
+    /* Featured Products */
+    .products-section {
+      padding: 2rem 0;
+      border-radius: 12px;
+      margin-bottom: 1.2rem;
+    }
+
+    .products-section h2 {
+      font-weight: 700;
+      font-size: 2.4rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-green-dark);
+      text-align: center;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-img {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.1);
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--brand-green-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-desc {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--accent-orange);
+      font-size: 1.2rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--brand-green-dark);
+      color: #fff;
+      padding: 2rem 0 1rem;
+    }
+
+    .footer h5 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer ul li a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer ul li a:hover {
+      color: var(--accent-orange);
+      padding-left: 5px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: var(--accent-orange);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 991.98px) {
+      .banner-left h1 {
+        font-size: 2.2rem;
+      }
+
+      .banner-left h3 {
+        font-size: 1.1rem;
+      }
+
+      .why-choose-section h2,
+      .products-section h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .banner-left {
+        text-align: center;
+      }
+
+      .banner-left h1 {
+        font-size: 1.8rem;
+      }
+
+      .banner-left h3 {
+        font-size: 1rem;
+      }
+
+      .choose-item {
+        width: 80px;
+        height: 80px;
+        font-size: 1.5rem;
+      }
+
+      .logo-section {
+        font-size: 1.7rem;
+      }
+
+      .navbar-custom .navbar-brand {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .banner-container {
+        padding: 1rem 0 1rem 0;
+      }
+
+      .banner-left h1 {
+        font-size: 1.6rem;
+      }
+
+      .why-choose-section,
+      .products-section {
+        padding: 2.5rem 0;
+      }
+
+      .why-choose-section h2,
+      .products-section h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand text-white" href="#">Sughandi</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class=" text-white">
+          <i class="fas fa-bars"></i>
+        </span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Company</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="./company/aboutUs.html">About Us</a></li>
+              <li><a class="dropdown-item" href="#">Our Team</a></li>
+              <li><a class="dropdown-item" href="./company/R&D.html">R&D</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Private Label</a></li>
+          <li class="nav-item"><a class="nav-link" href="./contactUs.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Logo Section -->
+  <div class="container">
+    <div class="logo-section">
+      <div>Sughandi Herbals</div>
+    </div>
+  </div>
+
+  <!-- Banner -->
+   <section class="bg-white">
+  <div class="banner-container container">
+    <div class="row align-items-center g-4">
+      <!-- Left -->
+      <div class="col-lg-7 banner-left">
+        <h1>Welcome to Sughandi Herbals</h1>
+        <h3>Decoding the Natural Adjuvants</h3>
+        <p class="mb-4">Discover the power of nature with our premium herbal products, carefully crafted to enhance your
+          well-being and bring balance to your life.</p>
+        <button class="btn btn-learn-more">Explore Our Products</button>
+      </div>
+      <!-- Right -->
+      <div class="col-lg-5 banner-right">
+        <div class="row g-3">
+          <div class="col-6 col-md-6 col-lg-12">
+            <div class="video-thumb">
+              <img
+                src="https://images.unsplash.com/photo-15427367-069246bdbc6d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                alt="Herbal products">
+              <div class="video-play-button">
+                <i class="fas fa-play"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-6 col-lg-12">
+            <div class="video-thumb">
+              <img
+                src="https://images.unsplash.com/photo-159534116-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1479&q=80"
+                alt="Natural ingredients">
+              <div class="video-play-button">
+                <i class="fas fa-play"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-choose-section">
+    <div class="container">
+      <h2>Why Choose Us</h2>
+      <div class="underline-accent"></div>
+      <div class="row text-center gy-4">
+        <div class="col-6 col-md-3">
+          <div class="choose-item">01</div>
+          <div class="choose-text">Quality</div>
+          <p class="mt-2 small text-muted">Premium ingredients sourced from trusted suppliers</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="choose-item">02</div>
+          <div class="choose-text">Purity</div>
+          <p class="mt-2 small text-muted">100% natural with no artificial additives</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="choose-item">03</div>
+          <div class="choose-text">Sustainability</div>
+          <p class="mt-2 small text-muted">Ethically sourced with eco-friendly practices</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="choose-item">04</div>
+          <div class="choose-text">Innovation</div>
+          <p class="mt-2 small text-muted">Advanced research driving product development</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+   <section >
+  <div class="products-section container">
+    <h2>Featured Products</h2>
+    <div class="underline-accent mb-4"></div>
+    <div class="row px-2 g-4">
+      <div class="col-sm-6 col-md-4 col-md-4">
+        <div class="product-card">
+          <div class="product-img">
+            <img
+              src="https://images.unsplash.com/pho1590880449153-bf817560b8e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Herbal Tea">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Organic Herbal Tea</h3>
+            <p class="product-desc">A soothing blend of organic herbs to promote relaxation and digestion.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="product-price">$12.99</span>
+              <button class="btn btn-sm btn-learn-more">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-md-4">
+        <div class="product-card">
+          <div class="product-img">
+            <img
+              src="https://images.unsplash.com/pho-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1479&q=80"
+              alt="Essential Oils">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Essential Oil Set</h3>
+            <p class="product-desc">Pure essential oils for aromatherapy, skincare, and natural healing.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="product-price">$24.99</span>
+              <button class="btn btn-sm btn-learn-more">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-md-4">
+        <div class="product-card">
+          <div class="product-img">
+            <img
+              src="https://images.unsplash.com/ph-1626645738196-c2a7c87a8f58?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Herbal Supplements">
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">Herbal Supplements</h3>
+            <p class="product-desc">Natural supplements to support immune health and overall wellness.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="product-price">$18.99</span>
+              <button class="btn btn-sm btn-learn-more">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5><i class="fas fa-leaf me-2"></i>Sughandi Herbals</h5>
+          <p>Your trusted partner in natural wellness solutions. We're committed to providing high-quality herbal
+            products that promote health and harmony.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./contactUs.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Our Products</h5>
+          <ul>
+            <li><a href="#">Herbal Hair Oil</a></li>
+            <li><a href="#">Herbal Fairness Cream</a></li>
+            <li><a href="#">Natural Protein Shampoo</a></li>
+            <li><a href="#">Skincare</a></li>
+            <li><a href="#">Natural Coconut Oil</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Contact Us</h5>
+          <ul>
+            <li><i class="fas fa-map-marker-alt me-2"></i> New Gajuwaka, Visakhapatnam - 530026, India</li>
+            <li><i class="fas fa-phone me-2"></i> +91 7799376100</li>
+            <li><i class="fas fa-envelope me-2"></i>sugandhiherbals@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2023 Sughandi Herbals. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
